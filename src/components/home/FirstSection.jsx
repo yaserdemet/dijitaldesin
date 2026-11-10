@@ -8,8 +8,8 @@ import dashboardDesktop from "../../assets/dashboard/dashboard1.webp";
 import sinemKivanc from "../../assets/logolar/1-sinem-kivanc.png";
 import mervellion from "../../assets/logolar/2-mervellion.png";
 import zerrincan from "../../assets/logolar/3-zerrincan.png";
-import modaAksa from "../../assets/logolar/4-moda-aksa.png";
-import nugu from "../../assets/logolar/5-nugu.png";
+import modaAksa from "../../assets/logolar/4-pera store.png";
+import nugu from "../../assets/logolar/5-aski-boutique.png";
 
 // 1. kutu: Dijitaldesin Dashboard görüntüsünden KPI kartlarının yakın planı.
 // Görüntü 1837x740; her kare kutu oranında (1.3:1) 360x277'lik bir kesit.
