@@ -13,7 +13,10 @@ const Reference = () => {
 
   const logos = Object.entries(logoModules)
     .map(([path, src]) => {
-      const filename = path.split("/").pop().replace(/\.png$/, "");
+      const filename = path
+        .split("/")
+        .pop()
+        .replace(/\.png$/, "");
       const order = parseInt(filename, 10);
       const name = filename
         .split("-")
@@ -24,7 +27,7 @@ const Reference = () => {
     // Dosya adındaki sayıya göre sırala; glob sonucu string olarak
     // ("1", "10", "2"...) alfabetik sıralandığı için manuel sıralama şart.
     .sort((a, b) => a.order - b.order);
-
+  const lengthOfBrands = Math.floor(logos?.length / 10) * 10 || 90;
   const referenceJsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -45,7 +48,7 @@ const Reference = () => {
     <>
       <Seo
         title="Referanslar"
-        description="DijitalDesin ile çalıştığımız 60+ markanın portföyünü ve başarı hikayelerini keşfedin."
+        description={`DijitalDesin ile çalıştığımız ${lengthOfBrands}+ markanın portföyünü ve başarı hikayelerini keşfedin.`}
       />
       <JsonLd data={referenceJsonLd} />
 
@@ -60,7 +63,7 @@ const Reference = () => {
               Referanslar
             </h6>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Türkiye'nin çeşitli sektörlerinden 60+ markayla başarıyla
+              Türkiye'nin çeşitli sektörlerinden {lengthOfBrands}+ markayla başarıyla
               çalıştığımız projelerimizi göz atın.
             </p>
           </div>
