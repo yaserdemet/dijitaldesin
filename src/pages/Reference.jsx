@@ -17,7 +17,7 @@ const Reference = () => {
         .split("/")
         .pop()
         .replace(/\.png$/, "");
-      const order = parseInt(filename, 10);
+      const order = parseFloat(filename);
       const name = filename
         .split("-")
         .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
