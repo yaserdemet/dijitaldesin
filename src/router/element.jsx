@@ -23,3 +23,4 @@ export const SecretPolicyPage = Loadable(lazy(() => import("../pages/SecretPolic
 export const EmailRecivedPage = Loadable(lazy(() => import("../pages/EmailRecived.jsx")));
 // export const LoadPage = Loadable(lazy(() => import("../pages/LoadingPage.jsx")));
 
+export const LaluviaReportPage = Loadable(lazy(() => import("../pages/LaluviaReport.jsx")));

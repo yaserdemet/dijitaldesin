@@ -13,6 +13,7 @@ import {
   KVKKPage,
   SecretPolicyPage,
   EmailRecivedPage,
+  LaluviaReportPage,
 } from "./element.jsx";
 import { PATH_PAGE } from "./path";
 
@@ -65,6 +66,10 @@ export const routes = [
       {
         path: PATH_PAGE.thankYou,
         element: <EmailRecivedPage />,
+      },
+      {
+        path: PATH_PAGE.laluviaReport,
+        element: <LaluviaReportPage />,
       },
       {
         path: "*",

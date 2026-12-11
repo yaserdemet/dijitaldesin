@@ -21,4 +21,5 @@ export const PATH_PAGE = {
   kvkk: path(ROOTS_APP, 'kvkk'),
   secretPolicy: path(ROOTS_APP, 'secret-policy'),
   thankYou: path(ROOTS_APP, 'tesekkurler'),
+  laluviaReport: path(ROOTS_APP, 'laluvia-rapor'),
 };
