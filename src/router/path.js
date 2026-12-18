@@ -23,4 +23,5 @@ export const PATH_PAGE = {
   thankYou: path(ROOTS_APP, 'tesekkurler'),
   laluviaReport: path(ROOTS_APP, 'laluvia-rapor'),
   mervellionReport: path(ROOTS_APP, 'mervellion-rapor'),
+  tugbacanReport: path(ROOTS_APP, 'tugbacan-rapor'),
 };
