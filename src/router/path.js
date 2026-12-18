@@ -22,4 +22,5 @@ export const PATH_PAGE = {
   secretPolicy: path(ROOTS_APP, 'secret-policy'),
   thankYou: path(ROOTS_APP, 'tesekkurler'),
   laluviaReport: path(ROOTS_APP, 'laluvia-rapor'),
+  mervellionReport: path(ROOTS_APP, 'mervellion-rapor'),
 };

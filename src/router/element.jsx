@@ -24,3 +24,4 @@ export const EmailRecivedPage = Loadable(lazy(() => import("../pages/EmailRecive
 // export const LoadPage = Loadable(lazy(() => import("../pages/LoadingPage.jsx")));
 
 export const LaluviaReportPage = Loadable(lazy(() => import("../pages/LaluviaReport.jsx")));
+export const MervellionReportPage = Loadable(lazy(() => import("../pages/MervellionReport.jsx")));
