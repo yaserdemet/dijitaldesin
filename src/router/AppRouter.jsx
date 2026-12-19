@@ -16,6 +16,7 @@ import {
   LaluviaReportPage,
   MervellionReportPage,
   TugbacanReportPage,
+  SinemkivancReportPage,
 } from "./element.jsx";
 import { PATH_PAGE } from "./path";
 
@@ -80,6 +81,10 @@ export const routes = [
       {
         path: PATH_PAGE.tugbacanReport,
         element: <TugbacanReportPage />,
+      },
+      {
+        path: PATH_PAGE.sinemkivancReport,
+        element: <SinemkivancReportPage />,
       },
       {
         path: "*",

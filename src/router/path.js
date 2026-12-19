@@ -24,4 +24,5 @@ export const PATH_PAGE = {
   laluviaReport: path(ROOTS_APP, 'laluvia-rapor'),
   mervellionReport: path(ROOTS_APP, 'mervellion-rapor'),
   tugbacanReport: path(ROOTS_APP, 'tugbacan-rapor'),
+  sinemkivancReport: path(ROOTS_APP, 'sinemkivanc-rapor'),
 };
