@@ -7,7 +7,7 @@ const LaluviaReport = () => (
   <>
     <Seo
       title="Laluvia Haftalık Rapor"
-      description="Laluvia 11 Aralık 2026 - 17 Aralık 2026 haftalık performans raporu."
+      description="Laluvia 18 Aralık 2026 - 24 Aralık 2026 haftalık performans raporu."
     />
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 py-12">
