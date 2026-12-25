@@ -223,17 +223,17 @@
           <div class="chart-header">
             <div>
               <h3>Ciro &amp; Harcama Karşılaştırması</h3>
-              <p>18-24 Aralık toplam ciro ve toplam harcama</p>
+              <p>Haftalık toplamın günlük ortalaması: ciro ve harcama</p>
             </div>
-            <span class="chart-badge">Haftalık · 2026</span>
+            <span class="chart-badge">Günlük Ortalama · 2026</span>
           </div>
-          <div class="chart-box"><canvas id="chartRevenueSpend" role="img" aria-label="Ciro 1.009.702,13 TL, toplam harcama 175.600 TL"></canvas></div>
+          <div class="chart-box"><canvas id="chartRevenueSpend" role="img" aria-label="Günlük ortalama ciro 144.243,16 TL, günlük ortalama harcama 25.085,71 TL"></canvas></div>
         </div>
         <div class="chart-card">
           <div class="chart-header">
             <div>
-              <h3>ROAS Karşılaştırması</h3>
-              <p>18-24 Aralık genel ve reklam ROAS değerleri</p>
+              <h3>ROAS Trend Analizi</h3>
+              <p>18-24 Aralık haftalık genel ve reklam ROAS değerleri</p>
             </div>
             <span class="chart-badge">Haftalık · 2026</span>
           </div>
@@ -255,18 +255,27 @@
     if (window.Chart) {
       Chart.defaults.font.family = "'Outfit', sans-serif";
       Chart.defaults.color = '#64748b';
-      const draw = (id, labels, data, colors, format, tick) => new Chart(document.getElementById(id), {
-        type: 'bar',
-        data: { labels, datasets: [{ data, backgroundColor: colors, borderRadius: 8, maxBarThickness: 72 }] },
+      const labels = ['18 Ara', '19 Ara', '20 Ara', '21 Ara', '22 Ara', '23 Ara', '24 Ara'];
+      const flat = value => labels.map(() => value);
+      const line = (label, data, color, fill) => ({ label, data, borderColor: color, backgroundColor: fill, tension: 0.35, fill: true, borderWidth: 2.5, pointRadius: 3.5, pointBackgroundColor: color });
+      const draw = (id, datasets, format, tick) => new Chart(document.getElementById(id), {
+        type: 'line',
+        data: { labels, datasets },
         options: { responsive: true, maintainAspectRatio: false, animation: false,
-          plugins: { legend: { display: false }, tooltip: { callbacks: { label: item => format(item.raw) } } },
-          scales: { y: { beginAtZero: true, grid: { color: '#f1f5f9' }, ticks: { font: { size: 9 }, callback: tick } },
-                    x: { grid: { display: false }, ticks: { font: { size: 10, weight: 'bold' } } } } }
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, padding: 12, font: { size: 9, weight: 'bold' } } },
+                     tooltip: { callbacks: { label: item => item.dataset.label + ': ' + format(item.raw) } } },
+          scales: { y: { beginAtZero: true, grid: { color: '#f1f5f9' }, ticks: { font: { size: 8 }, callback: tick } },
+                    x: { grid: { display: false }, ticks: { font: { size: 9, weight: 'bold' } } } } }
       });
-      draw('chartRevenueSpend', ['Ciro', 'Toplam Harcama'], [1009702.13, 175600], ['#4f46e5', '#f43f5e'],
-        v => '₺' + v.toLocaleString('tr-TR', { minimumFractionDigits: 2 }), v => '₺' + Math.round(v / 1000) + 'k');
-      draw('chartRoas', ['Genel ROAS', 'Reklam ROAS'], [5.0, 7.3], ['#10b981', '#6366f1'],
-        v => v.toFixed(1) + 'x', v => v + 'x');
+      // Only weekly totals were provided, so each day shows the weekly average
+      draw('chartRevenueSpend', [
+        line('Günlük Ort. Ciro', flat(1009702.13 / 7), '#4f46e5', 'rgba(79, 70, 229, 0.06)'),
+        line('Günlük Ort. Harcama', flat(175600 / 7), '#f43f5e', 'rgba(244, 63, 94, 0.04)')
+      ], v => '₺' + v.toLocaleString('tr-TR', { maximumFractionDigits: 2 }), v => '₺' + Math.round(v / 1000) + 'k');
+      draw('chartRoas', [
+        line('Genel ROAS', flat(5.0), '#10b981', 'rgba(16, 185, 129, 0.04)'),
+        line('Reklam ROAS', flat(7.3), '#6366f1', 'rgba(99, 102, 241, 0.04)')
+      ], v => v.toFixed(1) + 'x', v => Number(v).toFixed(1) + 'x');
     }
   </script>
   </main>
