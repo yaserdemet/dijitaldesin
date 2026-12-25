@@ -25,5 +25,6 @@ export const EmailRecivedPage = Loadable(lazy(() => import("../pages/EmailRecive
 
 export const LaluviaReportPage = Loadable(lazy(() => import("../pages/LaluviaReport.jsx")));
 export const MervellionReportPage = Loadable(lazy(() => import("../pages/MervellionReport.jsx")));
+export const MervellionReport1824Page = Loadable(lazy(() => import("../pages/MervellionReport1824.jsx")));
 export const TugbacanReportPage = Loadable(lazy(() => import("../pages/TugbacanReport.jsx")));
 export const SinemkivancReportPage = Loadable(lazy(() => import("../pages/SinemkivancReport.jsx")));

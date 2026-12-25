@@ -15,6 +15,7 @@ import {
   EmailRecivedPage,
   LaluviaReportPage,
   MervellionReportPage,
+  MervellionReport1824Page,
   TugbacanReportPage,
   SinemkivancReportPage,
 } from "./element.jsx";
@@ -77,6 +78,10 @@ export const routes = [
       {
         path: PATH_PAGE.mervellionReport,
         element: <MervellionReportPage />,
+      },
+      {
+        path: PATH_PAGE.mervellionReport1824,
+        element: <MervellionReport1824Page />,
       },
       {
         path: PATH_PAGE.tugbacanReport,
